@@ -23,7 +23,6 @@ It also discovers named module sources and drives Clang, LLD, and LLVM tools.
 
 %prep
 %autosetup
-sed -i 's/\bartifact_failure\b/registry_blob_failure/g' driver/src/registry/blob.cppm
 
 %conf
 CXXFLAGS="${CXXFLAGS//-Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3/}"
