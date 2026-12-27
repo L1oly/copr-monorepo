@@ -28,7 +28,6 @@ sed -i 's/\bartifact_failure\b/registry_blob_failure/g' driver/src/registry/blob
 %conf
 CXXFLAGS="${CXXFLAGS//-Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3/}"
 %cmake -G Ninja -DLITO_USE_SYSTEM_ZSTD=ON -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
-%endif
 
 %build
 %cmake_build
