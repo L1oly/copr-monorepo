@@ -14,7 +14,6 @@ BuildRequires:  libcxx-devel
 BuildRequires:  llvm
 BuildRequires:  ninja-build
 BuildRequires:  pkgconfig(libzstd)
-BuildRequires:  git
 
 %description
 Lito is a module-first build tool for C++.
@@ -27,6 +26,11 @@ sed -i 's/\bartifact_failure\b/registry_blob_failure/g' driver/src/registry/blob
 
 %conf
 CXXFLAGS="${CXXFLAGS//-Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3/}"
+%if 0%{?fedora} >= 45
+%global _lto_cflags %{nil}
+%cmake -G Ninja -DLITO_USE_SYSTEM_ZSTD=ON -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=OFF
+# without this doesn't compile on clang 23
+%else
 %cmake -G Ninja -DLITO_USE_SYSTEM_ZSTD=ON -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
 %endif
 
