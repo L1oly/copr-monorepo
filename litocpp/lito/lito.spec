@@ -25,6 +25,7 @@ It also discovers named module sources and drives Clang, LLD, and LLVM tools.
 %autosetup
 
 %conf
+CXXFLAGS="${CXXFLAGS//-Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3/}"
 %cmake -G Ninja -DLITO_USE_SYSTEM_ZSTD=ON -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
 
 %build
