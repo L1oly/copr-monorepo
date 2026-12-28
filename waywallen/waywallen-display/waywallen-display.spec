@@ -4,7 +4,7 @@
 Name:            waywallen-display
 Version:         0.4.10
 Summary:         Desktop integration for waywallen
-Release:         1%{?dist}
+Release:         2%{?dist}
 License:         MIT
 # cargo licenses are in -layer-shell cuz its only one rust compiled binary here, so they arent here
 URL:             https://github.com/waywallen/waywallen-display
