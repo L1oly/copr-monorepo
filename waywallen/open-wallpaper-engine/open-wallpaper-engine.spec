@@ -33,6 +33,7 @@ BuildRequires:  quickjs-ng-devel
 BuildRequires:  waywallen-devel
 BuildRequires:  waywallen-bridge
 BuildRequires:  glslang
+BuildRequires:  lld
 
 Requires:       cef
 
