@@ -63,6 +63,7 @@ Recommends:     waywallen-pixiv-plugin
 Recommends:     waywallen-sketchfab-plugin
 Recommends:     waywallen-video-plugin
 Recommends:     waywallen-wallhaven-plugin
+Recommends:     waywallen-web-helper
 
 %description
 Waywallen is a dynamic wallpaper solution for Linux desktops.
@@ -75,7 +76,7 @@ Summary:        Development files for %{name}
 
 %package bridge
 Summary:         Bridge .so to enable plugin support %{subpkg_summary}bridge)
-Obsoletes:       waywallen-libs
+Obsoletes:       waywallen-libs < %{version}-%{release}
 %description bridge
 %{summary}.
 
@@ -172,6 +173,7 @@ rmdir %{buildroot}%{_prefix}/lib
 %{_bindir}/waywallen-probe
 %{_bindir}/waywallen-i18n
 %dir %{_datadir}/waywallen
+%dir %{_datadir}/waywallen/plugins
 
 %files cli
 %{_bindir}/waywallen-switch
