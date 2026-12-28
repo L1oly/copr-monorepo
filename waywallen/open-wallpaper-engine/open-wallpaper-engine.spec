@@ -2,8 +2,8 @@
 # no matter what i did build makes no debug info
 
 Name:           open-wallpaper-engine
-Version:        0.4.2
-Release:        2%{?dist}
+Version:        0.4.3
+Release:        1%{?dist}
 License:        GPL-2.0-only
 Summary:        Open source wallpaper engine implement mostly for linux
 URL:            https://github.com/waywallen/open-wallpaper-engine
