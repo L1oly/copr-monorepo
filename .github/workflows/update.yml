@@ -64,6 +64,14 @@ jobs:
             exit 0
           fi
 
+          # Updated packages start again at Release 1
+          for pkg in "${pkgs[@]}"; do
+            for spec in "$pkg"/*.spec; do
+              [ -f "$spec" ] || continue
+              sed -i -E 's/^(Release:[[:space:]]*)[0-9]+(%\{\?dist\})/\11\2/' "$spec"
+            done
+          done
+          
           git config user.name "$GIT_USER_NAME"
           git config user.email "$GIT_USER_EMAIL"
           git config gpg.format "ssh"
