@@ -170,8 +170,10 @@ lito build --locked --offline --profile release --features luato/vendored
 %install
 %if 0%{?fedora} >= 45
 export PKG_CONFIG_PATH="%{_builddir}/pkgconfig:${PKG_CONFIG_PATH}"
-%endif
 lito install --prefix %{buildroot}%{_prefix} --profile release
+%else
+lito install --prefix %{buildroot}%{_prefix} --profile release --features luato/vendored
+%endif
 mkdir -p %{buildroot}%{_libdir}
 mv %{buildroot}%{_prefix}/lib/* %{buildroot}%{_libdir}/
 rmdir %{buildroot}%{_prefix}/lib
