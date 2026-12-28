@@ -34,6 +34,7 @@ BuildRequires:  waywallen-devel
 BuildRequires:  waywallen-bridge
 BuildRequires:  glslang
 BuildRequires:  lld
+BuildRequires:  git
 
 Requires:       cef
 
