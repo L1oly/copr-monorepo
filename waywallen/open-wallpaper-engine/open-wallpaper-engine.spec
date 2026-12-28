@@ -43,7 +43,7 @@ Packager:       L1oly <lid2011@ukr.net>
 
 %package -n      waywallen-%{name}
 Summary:         %{waywallen_plugin_summary}
-Requires:        %{name}%{?_isa} = %{evr}
+Requires:        %{name}%{?_isa} = %{version}-%{release}
 Requires:        waywallen
 Requires:        waywallen-bridge
 Requires:        waywallen-web-helper
