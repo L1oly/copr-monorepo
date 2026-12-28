@@ -42,7 +42,6 @@ BuildRequires:  git
 BuildRequires:  clang-devel
 BuildRequires:  llvm-devel
 
-
 Requires:       cef
 
 Packager:       L1oly <lid2011@ukr.net>
@@ -98,6 +97,7 @@ ln -sf ./weweb/owe-web %{buildroot}%{_bindir}/owe-web
 %{_bindir}/owe-web
 %{_bindir}/owe-scene
 %{_bindir}/weweb
+%dir %{_bindir}/weweb
 
 %files -n waywallen-%{name}
 %{_datadir}/waywallen/plugins/org.waywallen.open-wallpaper-engine
