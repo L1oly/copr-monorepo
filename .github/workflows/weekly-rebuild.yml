@@ -18,27 +18,64 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          ssh-key: ${{ secrets.SSH_AUTHENTICATION_KEY }}
 
-      - name: Find packages & trigger COPR rebuilds
+      - name: Bump Release, commit & push
+        env:
+          COPR_WEBHOOKS: ${{ secrets.COPR_WEBHOOKS }}
+          SIGNING_KEY: ${{ secrets.SSH_SIGNING_KEY }}
+          GIT_USER_NAME: ${{ vars.GIT_USER_NAME }}
+          GIT_USER_EMAIL: ${{ vars.GIT_USER_EMAIL }}
+        run: |
+          set -euo pipefail
+          printf '%s\n' "$SIGNING_KEY" > "$RUNNER_TEMP/signing_key"
+          chmod 0600 "$RUNNER_TEMP/signing_key"
+          git config user.name "$GIT_USER_NAME"
+          git config user.email "$GIT_USER_EMAIL"
+          git config gpg.format ssh
+          git config user.signingkey "$RUNNER_TEMP/signing_key"
+
+          # Retry from the latest commit if update.yml pushes at the same time
+          for attempt in 1 2 3; do
+            git fetch origin "$GITHUB_REF_NAME"
+            git reset --hard FETCH_HEAD
+
+            git ls-files \
+              | awk -F/ 'NF >= 3 && $1 !~ /^\./ { print $1 "/" $2 }' \
+              | sort -u > "$RUNNER_TEMP/pkgs"
+
+            while IFS= read -r pkg; do
+              [ -f "$pkg/anda.hcl" ] || continue
+              # only bump packages that will actually be rebuilt
+              jq -e --arg p "${pkg%%/*}" 'has($p)' <<<"$COPR_WEBHOOKS" >/dev/null || continue
+              for spec in "$pkg"/*.spec; do
+                [ -f "$spec" ] || continue
+                perl -pi -e 's/^(Release:\s*)(\d+)(?=%\{\?dist\})/$1 . ($2 + 1)/e' "$spec"
+              done
+            done < "$RUNNER_TEMP/pkgs"
+
+            if git diff --quiet; then
+              echo "No Release tags to bump."
+              exit 0
+            fi
+            git commit -S -am "rebuild: weekly release bump"
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+          done
+          echo "::error::Could not push after 3 attempts"
+          exit 1
+
+      - name: Trigger COPR rebuilds
         env:
           COPR_WEBHOOKS: ${{ secrets.COPR_WEBHOOKS }}
         run: |
           set -euo pipefail
-
-          # Same rule as update.yml: at least 3 path parts, no dot-dirs
-          mapfile -t pkgs < <(
-            git ls-files \
-              | awk -F/ 'NF >= 3 && $1 !~ /^\./ { print $1 "/" $2 }' \
-              | sort -u
-          )
-          if [ "${#pkgs[@]}" -eq 0 ]; then
-            echo "::error::No packages found"
-            exit 1
-          fi
-          echo "Found ${#pkgs[@]} packages"
-
           failed=0
-          for target in "${pkgs[@]}"; do
+          while IFS= read -r target; do
+            [ -f "$target/anda.hcl" ] || continue
             project="${target%%/*}"
             package="${target#*/}"
             base="$(jq -r --arg p "$project" '.[$p] // empty' <<<"$COPR_WEBHOOKS")"
@@ -60,5 +97,5 @@ jobs:
               echo "::error::Failed to trigger $target"
               failed=1
             fi
-          done
+          done < "$RUNNER_TEMP/pkgs"
           exit "$failed"
