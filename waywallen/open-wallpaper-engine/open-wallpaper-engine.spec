@@ -2,6 +2,8 @@
 # no matter what i did build makes no debug info
 %global waywallen_plugin_summary %{summary} (waywallen plugin)
 
+%global terra_repo_patches https://raw.githubusercontent.com/L1oly/terra/refs/heads/frawhide/anda/apps/waywallen
+
 Name:           open-wallpaper-engine
 Version:        0.4.3
 Release:        1%{?dist}
@@ -9,6 +11,8 @@ License:        GPL-2.0-only
 Summary:        Open source wallpaper engine implement mostly for linux
 URL:            https://github.com/waywallen/open-wallpaper-engine
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz
+Patch0:         %{terra_repo_patches}/rstd-core.patch
+Patch1:         %{terra_repo_patches}/rstd-serde.patch
 
 BuildRequires:  cmake >= 4.0
 BuildRequires:  lito >= 0.3.0
@@ -57,7 +61,7 @@ Supplements:     (%{name} and waywallen)
 %{waywallen_plugin_summary}.
 
 %prep
-%autosetup
+%autosetup -N
 mkdir -p .lito
 cat > .lito/config.toml <<'EOF'
 [tools.cmake.overrides.Eigen3]
@@ -72,6 +76,12 @@ source = "installed"
 [tools.cmake.overrides.CEF]
 source = "installed"
 EOF
+for d in "$HOME"/.local/share/lito/registry/tree/rstd-core-0.1.23-*/; do
+    %patch 0 -d "$d" -p1
+done
+for d in "$HOME"/.local/share/lito/registry/tree/rstd-serde-0.1.23-*/; do
+    %patch 1 -d "$d" -p1
+done
 
 %build
 OWE_WAYWALLEN_PLUGIN_BUNDLE_LAYOUT=ON
