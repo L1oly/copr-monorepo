@@ -1,9 +1,10 @@
 %define debug_package %{nil}
 # no matter what i did build makes no debug info
+%global waywallen_plugin_summary %{summary} (waywallen plugin)
 
 Name:           open-wallpaper-engine
 Version:        0.4.3
-Release:        2%{?dist}
+Release:        1%{?dist}
 License:        GPL-2.0-only
 Summary:        Open source wallpaper engine implement mostly for linux
 URL:            https://github.com/waywallen/open-wallpaper-engine
@@ -14,8 +15,6 @@ BuildRequires:  lito >= 0.3.0
 BuildRequires:  clang >= 22
 BuildRequires:  ninja-build
 BuildRequires:  llvm-devel
-BuildRequires:  lld
-BuildRequires:  git
 BuildRequires:  pkgconfig(liblz4)
 BuildRequires:  pkgconfig(glfw3)
 BuildRequires:  pkgconfig(wayland-egl)
@@ -32,21 +31,25 @@ BuildRequires:  pkgconfig(xkbcommon)
 BuildRequires:  cef-devel
 BuildRequires:  quickjs-ng-devel
 BuildRequires:  waywallen-devel
-BuildRequires:  waywallen-libs
+BuildRequires:  waywallen-bridge
 BuildRequires:  glslang
 
 Requires:       cef
+
+Packager:       L1oly <lid2011@ukr.net>
 
 %description
 %{summary}.
 
 %package -n      waywallen-%{name}
-Summary:         %{summary} (waywallen plugin)
-Requires:        %{name}%{?_isa} = %{version}-%{release}
+Summary:         %{waywallen_plugin_summary}
+Requires:        %{name}%{?_isa} = %{evr}
 Requires:        waywallen
+Requires:        waywallen-bridge
+Requires:        waywallen-web-helper
 Supplements:     (%{name} and waywallen)
 %description -n  waywallen-%{name}
-%{description}
+%{waywallen_plugin_summary}.
 
 %prep
 %autosetup
