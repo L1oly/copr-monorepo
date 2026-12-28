@@ -57,8 +57,12 @@ Requires:       qt6-qtgrpc >= 6.10
 Recommends:     open-wallpaper-engine
 Recommends:     waywallen-ui
 Recommends:     waywallen-cli
-
-Packager:       L1oly <lid2011@ukr.net>
+Recommends:     waywallen-gltf-plugin
+Recommends:     waywallen-image-plugin
+Recommends:     waywallen-pixiv-plugin
+Recommends:     waywallen-sketchfab-plugin
+Recommends:     waywallen-video-plugin
+Recommends:     waywallen-wallhaven-plugin
 
 %description
 Waywallen is a dynamic wallpaper solution for Linux desktops.
@@ -91,7 +95,6 @@ Requires:        %{name}%{?_isa} = %{version}-%{release}
 Summary:        Image %{plugin_summary}image-plugin)
 Requires:        %{name}%{?_isa} = %{version}-%{release}
 Requires:        waywallen-bridge
-Supplements:     waywallen
 %description image-plugin
 %{summary}.
 
@@ -99,7 +102,6 @@ Supplements:     waywallen
 Summary:         Video %{plugin_summary}video-plugin)
 Requires:        %{name}%{?_isa} = %{version}-%{release}
 Requires:        waywallen-bridge
-Supplements:     waywallen
 %description video-plugin
 %{summary}.
 
@@ -107,7 +109,6 @@ Supplements:     waywallen
 Summary:         glTF %{plugin_summary}gltf-plugin)
 Requires:        %{name}%{?_isa} = %{version}-%{release}
 Requires:        waywallen-bridge
-Supplements:     waywallen
 %description gltf-plugin
 %{summary}.
 
@@ -115,7 +116,6 @@ Supplements:     waywallen
 Summary:         Wallhaven %{plugin_summary}wallhaven-plugin)
 Requires:        %{name}%{?_isa} = %{version}-%{release}
 Requires:        waywallen-bridge
-Supplements:     waywallen
 %description wallhaven-plugin
 %{summary}.
 
@@ -123,7 +123,6 @@ Supplements:     waywallen
 Summary:         Pixiv %{plugin_summary}pixiv-plugin)
 Requires:        %{name}%{?_isa} = %{version}-%{release}
 Requires:        waywallen-bridge
-Supplements:     waywallen
 %description pixiv-plugin
 %{summary}.
 
@@ -131,7 +130,6 @@ Supplements:     waywallen
 Summary:         Sketchfab %{plugin_summary}sketchfab-plugin)
 Requires:        %{name}%{?_isa} = %{version}-%{release}
 Requires:        waywallen-bridge
-Supplements:     waywallen
 %description sketchfab-plugin
 %{summary}.
 
