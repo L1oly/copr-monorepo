@@ -4,6 +4,8 @@
 %global subpkg_summary for %{_summary} (waywallen-
 %global plugin_summary plugin %{subpkg_summary}
 
+%global terra_repo_patches https://raw.githubusercontent.com/L1oly/terra/refs/heads/frawhide/anda/apps/waywallen
+
 Name:           waywallen
 Version:        0.7.2
 Release:        1%{?dist}
@@ -11,6 +13,8 @@ License:        MIT
 Summary:        %{_summary} (waywallen)
 URL:            https://github.com/waywallen/waywallen
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz
+Patch0:         %{terra_repo_patches}/rstd-core.patch
+Patch1:         %{terra_repo_patches}/rstd-serde.patch
 
 BuildRequires:  rust
 BuildRequires:  lito >= 0.8.1
@@ -73,19 +77,19 @@ Obsoletes:       waywallen-libs
 
 %package cli
 Summary:         CLI %{subpkg_summary}cli)
-Requires:        %{name}%{?_isa} = %{evr}
+Requires:        %{name}%{?_isa} = %{version}-%{release}
 %description cli
 %{summary}.
 
 %package ui
 Summary:         GUI %{subpkg_summary}ui)
-Requires:        %{name}%{?_isa} = %{evr}
+Requires:        %{name}%{?_isa} = %{version}-%{release}
 %description ui
 %{summary}.
 
 %package image-plugin
 Summary:        Image %{plugin_summary}image-plugin)
-Requires:        %{name}%{?_isa} = %{evr}
+Requires:        %{name}%{?_isa} = %{version}-%{release}
 Requires:        waywallen-bridge
 Supplements:     waywallen
 %description image-plugin
@@ -93,7 +97,7 @@ Supplements:     waywallen
 
 %package video-plugin
 Summary:         Video %{plugin_summary}video-plugin)
-Requires:        %{name}%{?_isa} = %{evr}
+Requires:        %{name}%{?_isa} = %{version}-%{release}
 Requires:        waywallen-bridge
 Supplements:     waywallen
 %description video-plugin
@@ -101,7 +105,7 @@ Supplements:     waywallen
 
 %package gltf-plugin
 Summary:         glTF %{plugin_summary}gltf-plugin)
-Requires:        %{name}%{?_isa} = %{evr}
+Requires:        %{name}%{?_isa} = %{version}-%{release}
 Requires:        waywallen-bridge
 Supplements:     waywallen
 %description gltf-plugin
@@ -109,7 +113,7 @@ Supplements:     waywallen
 
 %package wallhaven-plugin
 Summary:         Wallhaven %{plugin_summary}wallhaven-plugin)
-Requires:        %{name}%{?_isa} = %{evr}
+Requires:        %{name}%{?_isa} = %{version}-%{release}
 Requires:        waywallen-bridge
 Supplements:     waywallen
 %description wallhaven-plugin
@@ -117,7 +121,7 @@ Supplements:     waywallen
 
 %package pixiv-plugin
 Summary:         Pixiv %{plugin_summary}pixiv-plugin)
-Requires:        %{name}%{?_isa} = %{evr}
+Requires:        %{name}%{?_isa} = %{version}-%{release}
 Requires:        waywallen-bridge
 Supplements:     waywallen
 %description pixiv-plugin
@@ -125,7 +129,7 @@ Supplements:     waywallen
 
 %package sketchfab-plugin
 Summary:         Sketchfab %{plugin_summary}sketchfab-plugin)
-Requires:        %{name}%{?_isa} = %{evr}
+Requires:        %{name}%{?_isa} = %{version}-%{release}
 Requires:        waywallen-bridge
 Supplements:     waywallen
 %description sketchfab-plugin
@@ -133,7 +137,7 @@ Supplements:     waywallen
 
 %package web-helper
 Summary:         Web helper %{subpkg_summary}web-helper)
-Requires:        %{name}%{?_isa} = %{evr}
+Requires:        %{name}%{?_isa} = %{version}-%{release}
 %description web-helper
 %{summary}.
 
@@ -142,6 +146,12 @@ Requires:        %{name}%{?_isa} = %{evr}
 mkdir -p %{_builddir}/pkgconfig
 ln -sf %{_libdir}/pkgconfig/lua.pc %{_builddir}/pkgconfig/lua5.5.pc
 lito fetch --all-features
+for d in "$HOME"/.local/share/lito/registry/tree/rstd-core-0.1.23-*/; do
+    %patch 0 -d "$d" -p1
+done
+for d in "$HOME"/.local/share/lito/registry/tree/rstd-serde-0.1.23-*/; do
+    %patch 1 -d "$d" -p1
+done
 
 %build
 export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
