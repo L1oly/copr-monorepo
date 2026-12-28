@@ -8,7 +8,7 @@
 
 Name:           waywallen
 Version:        0.7.2
-Release:        3%{?dist}
+Release:        4%{?dist}
 License:        MIT
 Summary:        %{_summary} (waywallen)
 URL:            https://github.com/waywallen/waywallen
