@@ -35,6 +35,9 @@ BuildRequires:  waywallen-bridge
 BuildRequires:  glslang
 BuildRequires:  lld
 BuildRequires:  git
+BuildRequires:  clang-devel
+BuildRequires:  llvm-devel
+
 
 Requires:       cef
 
