@@ -76,6 +76,7 @@ source = "installed"
 [tools.cmake.overrides.CEF]
 source = "installed"
 EOF
+lito fetch --all-features
 for d in "$HOME"/.local/share/lito/registry/tree/rstd-core-0.1.23-*/; do
     %patch 0 -d "$d" -p1
 done
