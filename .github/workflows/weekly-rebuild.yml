@@ -1,0 +1,64 @@
+name: Weekly rebuild
+
+on:
+  schedule:
+    - cron: "52 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-rebuild
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Find packages & trigger COPR rebuilds
+        env:
+          COPR_WEBHOOKS: ${{ secrets.COPR_WEBHOOKS }}
+        run: |
+          set -euo pipefail
+
+          # Same rule as update.yml: at least 3 path parts, no dot-dirs
+          mapfile -t pkgs < <(
+            git ls-files \
+              | awk -F/ 'NF >= 3 && $1 !~ /^\./ { print $1 "/" $2 }' \
+              | sort -u
+          )
+          if [ "${#pkgs[@]}" -eq 0 ]; then
+            echo "::error::No packages found"
+            exit 1
+          fi
+          echo "Found ${#pkgs[@]} packages"
+
+          failed=0
+          for target in "${pkgs[@]}"; do
+            project="${target%%/*}"
+            package="${target#*/}"
+            base="$(jq -r --arg p "$project" '.[$p] // empty' <<<"$COPR_WEBHOOKS")"
+            if [ -z "$base" ]; then
+              echo "::warning::No COPR webhook for '$project', skipping $target"
+              continue
+            fi
+            echo "::add-mask::$base"
+            base="$(printf '%s' "$base" | tr -d '[:space:]')"
+            echo "::add-mask::$base"
+            case "$base" in
+              *'<'*|*'>'*) echo "::error::webhook for '$project' contains <placeholder> text"; failed=1; continue ;;
+              https://copr.fedorainfracloud.org/webhooks/custom/*) ;;
+              *) echo "::error::webhook for '$project' has the wrong prefix"; failed=1; continue ;;
+            esac
+            if curl -fsS -X POST --retry 2 "${base%/}/${package}/"; then
+              echo "Triggered $target"
+            else
+              echo "::error::Failed to trigger $target"
+              failed=1
+            fi
+          done
+          exit "$failed"
