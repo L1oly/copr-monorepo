@@ -4,7 +4,7 @@
 %global subpkg_summary for %{_summary} (waywallen-
 %global plugin_summary plugin %{subpkg_summary}
 
-%global terra_repo_patches https://raw.githubusercontent.com/L1oly/terra/refs/heads/frawhide/anda/apps/waywallen
+%global terra_repo_patches https://raw.githubusercontent.com/terrapkg/packages/refs/heads/frawhide/anda/apps/waywallen/
 
 Name:           waywallen
 Version:        0.7.2
