@@ -2,7 +2,7 @@
 # no matter what i did build makes no debug info
 %global waywallen_plugin_summary %{summary} (waywallen plugin)
 
-%global terra_repo_patches https://raw.githubusercontent.com/L1oly/terra/refs/heads/frawhide/anda/apps/waywallen
+%global terra_repo_patches https://raw.githubusercontent.com/terrapkg/packages/refs/heads/frawhide/anda/apps/waywallen
 
 Name:           open-wallpaper-engine
 Version:        0.4.3
