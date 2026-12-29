@@ -1,6 +1,6 @@
 Name:           lito
-Version:        0.8.22
-Release:        3%{?dist}
+Version:        0.8.23
+Release:        1%{?dist}
 License:        MIT OR Apache-2.0
 Summary:        Module-first C++ builder and package manager
 URL:            https://github.com/litocpp/lito
